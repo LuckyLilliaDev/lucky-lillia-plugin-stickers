@@ -48,7 +48,7 @@
   "llbot": {
     "title": "表情包库",
     "category": "chat",
-    "icon": "assets/icon.svg",
+    "icon": "assets/icon.png",
     "description": {
       "zh": "可视化管理表情包图片/GIF，支持 WebUI 人工/AI 打标、批量上传与目录导入，并向 Harness 提供表情包检索、原生发送、自动重命名收录与修改/删除工具",
       "en": "Visual sticker/meme library with WebUI tagging, batch upload, directory scan, and full Harness search/send/add/update/delete tools"
