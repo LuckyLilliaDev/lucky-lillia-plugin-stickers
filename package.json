@@ -1,0 +1,73 @@
+{
+  "name": "@luckylillia-dev/plugin-stickers",
+  "version": "1.2.0",
+  "description": "表情包管理与打标插件，提供 WebUI 可视化人工/AI 打标管理，并向 Harness 提供表情包检索与原生发送工具",
+  "author": "LuckyLilliaDev",
+  "license": "GPL-2.0",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "webui",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "luckylillia-plugin",
+    "stickers",
+    "meme",
+    "harness"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run check && npm run build"
+  },
+  "peerDependencies": {
+    "@luckylillia-dev/plugin-sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@types/node": "^24.12.4",
+    "cordis": "4.0.0-rc.11",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "llbot": {
+    "title": "表情包库",
+    "category": "chat",
+    "icon": "assets/icon.svg",
+    "description": {
+      "zh": "可视化管理表情包图片/GIF，支持 WebUI 人工/AI 打标、批量上传与目录导入，并向 Harness 提供表情包检索、原生发送、自动重命名收录与修改/删除工具",
+      "en": "Visual sticker/meme library with WebUI tagging, batch upload, directory scan, and full Harness search/send/add/update/delete tools"
+    },
+    "webui": "webui/index.js",
+    "service": {
+      "required": [
+        "bots"
+      ],
+      "optional": [
+        "ai",
+        "http",
+        "tools",
+        "webuiServer"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyLilliaDev/lucky-lillia-plugin-stickers.git"
+  }
+}
