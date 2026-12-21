@@ -144,11 +144,10 @@ async function loadImageFromSource(
   }
 
   if (/^https?:\/\//i.test(trimmed)) {
-    const http = ctx.get('http') as Http | undefined
+    const http = ctx.get('std:http') as Http | undefined
     const timeoutSignal = AbortSignal.timeout(20_000)
     const combined = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal
-    const init: RequestInit = { signal: combined }
-    const resp = http ? await http.fetch(trimmed, init) : await fetch(trimmed, init)
+    const resp = http ? await http(trimmed, { signal: combined }) : await fetch(trimmed, { signal: combined })
     if (!resp.ok) throw new Error(`下载图片失败（HTTP ${resp.status}）`)
     const buffer = Buffer.from(await resp.arrayBuffer())
     if (!buffer.length || buffer.length > MAX_STICKER_BYTES) throw new Error('图片为空或超过 20 MB 上限')

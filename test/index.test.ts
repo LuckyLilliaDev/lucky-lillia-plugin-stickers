@@ -46,12 +46,22 @@ async function setupEnv(config: Partial<plugin.Config> = {}) {
   const tools = new Map<string, RegisteredTool>()
   let apiFetch: ((req: Request) => Promise<Response>) | undefined
 
-  app.ctx.provide('tools' as any, {
-    register(def: RegisteredTool) {
+  const hostTools = app.ctx.get('tools' as any) as { register(def: RegisteredTool): () => void } | undefined
+  if (hostTools) {
+    const orig = hostTools.register.bind(hostTools)
+    vi.spyOn(hostTools, 'register').mockImplementation((def: RegisteredTool) => {
       tools.set(def.name, def)
-      return () => tools.delete(def.name)
-    },
-  })
+      const dispose = orig(def)
+      return () => { tools.delete(def.name); dispose() }
+    })
+  } else {
+    app.ctx.provide('tools' as any, {
+      register(def: RegisteredTool) {
+        tools.set(def.name, def)
+        return () => tools.delete(def.name)
+      },
+    })
+  }
   app.ctx.provide('webuiServer' as any, {
     route(_prefix: string, handler: { fetch: (req: Request) => Promise<Response> }) {
       apiFetch = handler.fetch
