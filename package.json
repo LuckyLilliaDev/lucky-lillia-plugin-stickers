@@ -1,6 +1,6 @@
 {
   "name": "@luckylillia-dev/plugin-stickers",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "表情包管理与打标插件，提供 WebUI 可视化人工/AI 打标管理，并向 Harness 提供表情包检索与原生发送工具",
   "author": "LuckyLilliaDev",
   "license": "GPL-2.0",

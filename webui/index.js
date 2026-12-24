@@ -63,6 +63,8 @@ function TagDialog({ item, hasAi, hasPrev, hasNext, onClose, onSaved, onDeleted,
     setCaption(item.caption || '')
     setScene(item.scene || '')
     setCategory(item.category || '')
+    setSaving(false)
+    setAiBusy(false)
     setConfirmDelete(false)
     setError('')
   }, [item.id])
@@ -115,6 +117,7 @@ function TagDialog({ item, hasAi, hasPrev, hasNext, onClose, onSaved, onDeleted,
       onDeleted(item.id)
     } catch (err) {
       setError(messageOf(err))
+    } finally {
       setSaving(false)
     }
   }
@@ -122,6 +125,12 @@ function TagDialog({ item, hasAi, hasPrev, hasNext, onClose, onSaved, onDeleted,
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
+
+  useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape' && !saving) {
         event.preventDefault()
@@ -134,7 +143,6 @@ function TagDialog({ item, hasAi, hasPrev, hasNext, onClose, onSaved, onDeleted,
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
     }
   }, [saving, hasNext, name, mood, tagsText, caption, scene, category])
 
@@ -592,6 +600,7 @@ function StickersLibrary() {
           ),
 
     editingItem && h(TagDialog, {
+      key: editingItem.id,
       item: editingItem,
       hasAi,
       hasPrev: editingIdx > 0,
